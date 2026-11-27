@@ -62,16 +62,17 @@ prueba <- preparar(prueba)
 print(c(entrenamiento = nrow(entrenamiento), prueba = nrow(prueba)))
 
 # Fase 6: estimar la recta y verificar mínimos cuadrados a mano.
-modelo <- lm(price ~ livingArea, data = entrenamiento)
+stopifnot(all(entrenamiento$price > 0), all(prueba$price > 0))
+modelo <- lm(log(price) ~ livingArea, data = entrenamiento)
 resumen <- summary(modelo)
 print(resumen)
 x <- entrenamiento$livingArea
-y <- entrenamiento$price
+y <- log(entrenamiento$price)
 pendiente <- sum((x - mean(x)) * (y - mean(y))) / sum((x - mean(x))^2)
 intercepto <- mean(y) - pendiente * mean(x)
 stopifnot(isTRUE(all.equal(unname(coef(modelo)), c(intercepto, pendiente))))
 guardar("recta", function() {
-  puntos(x, y, "Área habitable (pie²)")
+  puntos(x, y, "Área habitable (pie²)", "ln(Precio en USD)")
   abline(modelo, col = "#B65E24", lwd = 3)
 })
 
@@ -84,25 +85,30 @@ print(ic)
 r2 <- resumen$r.squared
 rse <- resumen$sigma
 stopifnot(isTRUE(all.equal(r2, cor(x, y)^2)))
-errores <- prueba$price - predict(modelo, newdata = prueba)
+# exp() devuelve la mediana estimada si la mediana del error logarítmico es cero.
+ajuste_usd <- exp(fitted(modelo))
+rse_usd <- sqrt(sum((entrenamiento$price - ajuste_usd)^2) / df.residual(modelo))
+errores <- prueba$price - exp(predict(modelo, newdata = prueba))
+intervalos <- exp(predict(modelo, newdata = prueba, interval = "prediction"))
+cobertura <- mean(prueba$price >= intervalos[, "lwr"] & prueba$price <= intervalos[, "upr"])
 mae <- mean(abs(errores))
 rmse <- sqrt(mean(errores^2))
 nuevas <- data.frame(livingArea = c(1500, 2500))
 stopifnot(all(nuevas$livingArea >= min(x) & nuevas$livingArea <= max(x)))
-estimados <- predict(modelo, newdata = nuevas)
-print(c(R2 = r2, RSE = rse, MAE = mae, RMSE = rmse, media = mean(y)))
+estimados <- exp(predict(modelo, newdata = nuevas))
+print(c(R2 = r2, RSE = rse, MAE = mae, RMSE = rmse, media = mean(entrenamiento$price)))
 print(data.frame(nuevas, precio_estimado = estimados))
 
 # Fase 9: diagnóstico usando residuos de entrenamiento.
 res <- residuals(modelo)
 guardar("residuos", function() {
-  puntos(fitted(modelo), res, "Precio ajustado (USD)", "Residuo (USD)")
+  puntos(fitted(modelo), res, "ln(Precio ajustado)", "Residuo en escala log")
   abline(h = 0, col = "#677481", lty = 2)
   lines(lowess(fitted(modelo), res), col = "#B65E24", lwd = 2)
 })
 guardar("qq", function() {
   qqnorm(res, main = "", xlab = "Cuantiles normales teóricos",
-         ylab = "Residuos (USD)", pch = 16, cex = 0.65, col = "#087B7270")
+         ylab = "Residuos en escala log", pch = 16, cex = 0.65, col = "#087B7270")
   qqline(res, col = "#B65E24", lwd = 2)
 })
 normalidad <- shapiro.test(res)
@@ -116,8 +122,8 @@ metricas <- c(n = nrow(datos), entrenamiento = nrow(entrenamiento),
   se_intercepto = coef(resumen)[1, 2], se_pendiente = coef(resumen)[2, 2],
   t = coef(resumen)[2, 3], p = coef(resumen)[2, 4],
   ic_inf = ic[1], ic_sup = ic[2], r2 = r2, r_cor2 = cor(x, y)^2,
-  rse = rse, mae = mae, rmse = rmse, media = mean(y), mediana = median(y),
-  precio_min = min(y), precio_max = max(y), area_min = min(x), area_max = max(x),
+  rse = rse, rse_usd = rse_usd, cobertura = cobertura, mae = mae, rmse = rmse, media = mean(entrenamiento$price), mediana = median(entrenamiento$price),
+  precio_min = min(entrenamiento$price), precio_max = max(entrenamiento$price), area_min = min(x), area_max = max(x),
   pred_1500 = unname(estimados[1]), pred_2500 = unname(estimados[2]),
   shapiro_w = unname(normalidad$statistic), shapiro_p = normalidad$p.value)
 write.csv(as.data.frame(t(metricas)), "resultados/metricas.csv", row.names = FALSE)

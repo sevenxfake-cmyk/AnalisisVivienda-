@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Viviendas en Saratoga · Grupo A</title><link rel="stylesheet" href="estilos.css"><script src="modelo.js" defer></script><script src="simulador.js" defer></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Viviendas en Saratoga · Grupo A</title><link rel="stylesheet" href="estilos.css"><script src="modelo.js" defer></script><script src="simulador.js" defer></script><script src="exposicion.js" defer></script></head>
 <body>
-<header class="top"><div class="wrap nav"><strong>GRUPO A / BLOQUE 501</strong><nav><a href="#analisis">Análisis</a><a href="#simulador">Simulador</a><a href="#archivos">Archivos</a></nav></div></header>
+<header class="top"><div class="wrap nav"><strong>GRUPO A / BLOQUE 501</strong><nav><button id="abrir-exposicion" type="button">Modo exposición</button><a href="#analisis">Análisis</a><a href="#simulador">Simulador</a><a href="#archivos">Archivos</a></nav></div></header>
 <main class="wrap">
 <div class="hero">
 <p class="eyebrow">SARATOGA, NUEVA YORK · DATOS DE 2006</p>
@@ -24,6 +24,11 @@
 <p class="sim-note">El intervalo corresponde a una vivienda individual bajo los supuestos del modelo. La dispersión desigual observada en los residuos limita su fiabilidad.</p>
 </section>
 <div class="report" id="analisis">
+<div id="panel-exposicion" hidden>
+<nav class="ex-tabs" aria-label="Fases de la exposición"></nav>
+<div class="ex-controls"><button id="anterior" type="button">Anterior</button><span id="avance" aria-live="polite"></span><button id="siguiente" type="button">Siguiente</button></div>
+<details class="ex-nota"><summary>Guion para explicar esta fase</summary><p id="guion"></p></details>
+</div>
 <div class="print-title"><p class="eyebrow">GRUPO A · BLOQUE 501 · TRABAJO FINAL</p><h1>Viviendas en Saratoga</h1><p>Proyecto de regresión lineal simple en R · Dataset A</p></div>
 <section><h2>1. Comprensión del problema</h2><p><strong>Pregunta de negocio.</strong> ¿Cuánto cambia el precio estimado de una vivienda por cada pie cuadrado adicional de área habitable y con qué error se puede estimar el precio de una casa nueva para el modelo?</p><p>La respuesta Y es <code>price</code>, el precio en USD. Antes del análisis esperamos una relación directa con <code>livingArea</code> (pies²), porque más espacio interior suele aumentar el valor de uso, y con <code>lotSize</code> (acres), porque un lote mayor ofrece más terreno útil. El propósito es doble. Predecir es estimar el precio de una casa a partir de su área. Hacer inferencia es cuantificar la asociación promedio y su incertidumbre. Una inmobiliaria puede usar la estimación como referencia inicial antes de una tasación.</p></section>
 <section><h2>2. Obtención y carga de los datos</h2><p>Fuente indicada en el enunciado: datos recopilados por Candice Corvetti, <em>SaratogaHouses</em> del paquete <em>mosaicData</em> de R. El CSV recoge 1 728 viviendas del condado de Saratoga, Nueva York, en 2006.</p><p>Se usó <code>read.csv("A_viviendas.csv")</code>. En RStudio, el script guardado toma como directorio la carpeta del documento activo mediante <code>rstudioapi</code>. <code>dim()</code> devolvió 1 728 × 8, <code>head()</code> mostró las primeras seis observaciones, <code>str()</code> identificó ocho columnas numéricas y <code>summary()</code> resumió sus distribuciones. Como control de lectura, la primera observación registra USD 132 500 y 906 pies².</p>

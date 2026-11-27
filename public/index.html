@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Viviendas en Saratoga · Grupo A</title><link rel="stylesheet" href="estilos.css"><script src="simulador.js" defer></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Viviendas en Saratoga · Grupo A</title><link rel="stylesheet" href="estilos.css"><script src="modelo.js" defer></script><script src="simulador.js" defer></script></head>
 <body>
 <header class="top"><div class="wrap nav"><strong>GRUPO A / BLOQUE 501</strong><nav><a href="#analisis">Análisis</a><a href="#simulador">Simulador</a><a href="#archivos">Archivos</a></nav></div></header>
 <main class="wrap">
@@ -10,8 +10,18 @@
 <div class="metrics"><div><strong>USD 115,28</strong><span>de aumento estimado por pie²</span></div><div><strong>52,84 %</strong><span>de variación explicada en entrenamiento</span></div><div><strong>USD 50 551</strong><span>de error absoluto medio en prueba</span></div></div>
 </div>
 <section id="simulador" class="simulator">
-<div><p class="eyebrow">SIMULADOR</p><h2>Estima el precio por área habitable</h2><p>El rango de entrenamiento fue de 616 a 5 228 pies². Las estimaciones corresponden al mercado de Saratoga en 2006.</p></div>
-<form id="calculadora"><label for="superficie">Área habitable (pies²)</label><div class="input-row"><input id="superficie" type="number" value="1500" min="616" max="5228" step="any" required><button>Estimar</button></div><output id="estimacion" for="superficie" aria-live="polite">USD 183 530</output></form>
+<div class="sim-intro"><p class="eyebrow">SIMULADOR INTERACTIVO</p><h2>Estima el precio por área habitable</h2><p>Prueba superficies de 616 a 5 228 pies². El modelo usa viviendas de Saratoga en 2006.</p></div>
+<form id="calculadora" class="sim-controls">
+<label for="superficie">Área habitable (pies²)</label>
+<input id="superficie" type="number" value="1500" min="616" max="5228" step="any" required>
+<label class="visually-hidden" for="deslizador">Deslizar área habitable</label>
+<input id="deslizador" type="range" value="1500" min="616" max="5228" step="1">
+<label class="band-control"><input id="banda" type="checkbox" checked> Mostrar banda de predicción del 95 %</label>
+</form>
+<div class="sim-results" aria-live="polite"><div><span>Precio estimado</span><output id="estimacion" for="superficie">USD 183 530</output></div><div><span>Intervalo de predicción del 95 %</span><output id="intervalo" for="superficie"></output></div></div>
+<div class="sim-chart"><canvas id="grafico" role="img" aria-label="Dispersión de precios de entrenamiento, recta estimada e indicador de la predicción seleccionada"></canvas>
+<div class="legend"><span>● Viviendas de entrenamiento</span><span>━ Recta estimada</span><span>● Predicción seleccionada</span></div></div>
+<p class="sim-note">El intervalo corresponde a una vivienda individual bajo los supuestos del modelo. La dispersión desigual observada en los residuos limita su fiabilidad.</p>
 </section>
 <div class="report" id="analisis">
 <div class="print-title"><p class="eyebrow">GRUPO A · BLOQUE 501 · TRABAJO FINAL</p><h1>Viviendas en Saratoga</h1><p>Proyecto de regresión lineal simple en R · Dataset A</p></div>

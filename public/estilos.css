@@ -14,3 +14,7 @@
 .exponiendo .report>section>h2{font-size:clamp(2rem,4.5vw,3.4rem)}
 .exponiendo .report>section .simulator{margin-top:18px}
 @media(max-width:650px){.ex-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex-visual{display:none}
+.exponiendo .ex-visual{display:block;margin:0 0 18px;padding:0;background:transparent;border:0}
+.exponiendo .ex-visual img{width:100%;height:auto;max-width:1020px;margin:0}
+@media print{.exponiendo .ex-visual{display:none}}

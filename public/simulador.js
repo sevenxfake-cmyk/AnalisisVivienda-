@@ -16,7 +16,7 @@ function estimar(x) {
   const amplitud = modelo.critical * modelo.rse * Math.sqrt(
     1 + 1 / modelo.points.length + (x - modelo.center) ** 2 / modelo.ssx
   );
-  return [precio, precio - amplitud, precio + amplitud].map(Math.exp);
+  return [precio, precio - amplitud, precio + amplitud];
 }
 
 function dibujar() {
@@ -34,7 +34,7 @@ function dibujar() {
 
   const borde = { izquierda: 58, derecha: width - 15, arriba: 26, abajo: height - 41 };
   const px = x => borde.izquierda + (x - 500) / 5000 * (borde.derecha - borde.izquierda);
-  const py = y => borde.abajo - y / 2400000 * (borde.abajo - borde.arriba);
+  const py = y => borde.abajo - (y + 100000) / 900000 * (borde.abajo - borde.arriba);
   function linea(x1, y1, x2, y2, color, grosor = 1) {
     ctx.strokeStyle = color;
     ctx.lineWidth = grosor;
@@ -48,7 +48,7 @@ function dibujar() {
   ctx.fillStyle = '#506661';
   ctx.fillText('Precio (USD)', 10, 15);
   ctx.textAlign = 'right';
-  for (let y = 0; y <= 2400000; y += 400000) {
+  for (let y = -100000; y <= 800000; y += 150000) {
     linea(borde.izquierda, py(y), borde.derecha, py(y), '#dce6de');
     ctx.fillText(moneda.format(y / 1000) + ' mil', borde.izquierda - 6, py(y) + 4);
   }
@@ -74,15 +74,7 @@ function dibujar() {
     ctx.arc(px(x), py(y), 2, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.beginPath();
-  ctx.moveTo(px(minimo), py(estimar(minimo)[0]));
-  for (let i = 1; i <= 60; i++) {
-    const x = minimo + i * (maximo - minimo) / 60;
-    ctx.lineTo(px(x), py(estimar(x)[0]));
-  }
-  ctx.strokeStyle = '#164e46';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  linea(px(minimo), py(estimar(minimo)[0]), px(maximo), py(estimar(maximo)[0]), '#164e46', 2);
   const marcador = px(seleccion);
   ctx.setLineDash([4, 4]);
   linea(marcador, borde.arriba, marcador, borde.abajo, '#b26a46');

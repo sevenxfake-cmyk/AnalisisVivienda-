@@ -1,5 +1,7 @@
 # Grupo A · Viviendas en Saratoga
 
+[Ver el proyecto en Vercel](https://grupo-a-viviendas.vercel.app)
+
 Trabajo final del Bloque 501. Regresión lineal simple de precio sobre área habitable, estimada con `lm()` en R. Datos de 1 728 viviendas de Saratoga, Nueva York (2006).
 
 ## Reproducir el análisis

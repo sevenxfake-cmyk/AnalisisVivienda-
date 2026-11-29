@@ -24,7 +24,7 @@
 <label class="band-control"><input id="banda" type="checkbox" checked> Mostrar banda de predicción del 95 %</label>
 </form>
 <div class="sim-results" aria-live="polite"><div><span>Precio estimado</span><output id="estimacion" for="superficie">USD 183 530</output></div><div><span>Intervalo de predicción del 95 %</span><output id="intervalo" for="superficie"></output></div></div>
-<div class="sim-chart"><canvas id="grafico" role="img" aria-label="Dispersión de precios de entrenamiento, recta estimada e indicador de la predicción seleccionada"></canvas>
+<div class="sim-chart"><button type="button" id="ampliar-grafico" aria-haspopup="dialog" aria-controls="vista-grafico"><span>⛶ Ampliar gráfico</span></button><canvas id="grafico" role="img" aria-label="Dispersión de precios de entrenamiento, recta estimada e indicador de la predicción seleccionada"></canvas>
 <div class="legend"><span>● Viviendas de entrenamiento</span><span>━ Recta estimada</span><span>● Predicción seleccionada</span></div></div>
 <p class="sim-note">El intervalo corresponde a una vivienda individual bajo los supuestos del modelo. Para áreas pequeñas, el límite inferior puede caer por debajo de cero porque el cálculo resta un margen al precio estimado. Ese extremo carece de interpretación comercial. La dispersión desigual de los residuos también limita la fiabilidad de la banda.</p>
 </section>
@@ -95,4 +95,8 @@ F-statistic:  1546 on 1 and 1380 DF,  p-value: &lt; 2.2e-16
 </div>
 <section id="archivos"><h2>Archivos del Grupo A</h2><div class="downloads"><a class="file-btn file-btn-primary" href="Informe_Grupo_A.pdf" download><span class="file-badge">PDF</span><span class="file-info"><strong>Informe PDF</strong><small>Informe_Grupo_A.pdf</small></span><span class="file-arrow" aria-hidden="true">↓</span></a><a class="file-btn" href="analisis.R" download><span class="file-badge">.R</span><span class="file-info"><strong>Script de R</strong><small>analisis.R</small></span><span class="file-arrow" aria-hidden="true">↓</span></a><a class="file-btn" href="A_viviendas.csv" download><span class="file-badge">CSV</span><span class="file-info"><strong>Datos CSV</strong><small>A_viviendas.csv</small></span><span class="file-arrow" aria-hidden="true">↓</span></a></div></section>
 </main><footer class="wrap">Grupo A · Regresión lineal simple · Saratoga, 2006</footer>
+<dialog id="vista-grafico" aria-labelledby="titulo-grafico">
+  <header><h2 id="titulo-grafico">Precio por área habitable</h2><form method="dialog"><button autofocus>Cerrar</button></form></header>
+  <p id="detalle-grafico"></p>
+</dialog>
 </body></html>

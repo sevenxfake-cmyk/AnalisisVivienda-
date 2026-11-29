@@ -64,8 +64,36 @@ modo.addEventListener('click', () => {
 anterior.addEventListener('click', () => mostrar(indice - 1));
 siguiente.addEventListener('click', () => mostrar(indice + 1));
 document.addEventListener('keydown', event => {
-  if (!activa || event.target.closest('input, button, summary, a') ||
+  if (!activa || vistaGrafico.open || event.target.closest('input, button, summary, a') ||
       event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'ArrowLeft' && indice > 0) mostrar(indice - 1);
   if (event.key === 'ArrowRight' && indice < fases.length - 1) mostrar(indice + 1);
+});
+
+const vistaGrafico = document.querySelector('#vista-grafico');
+const ampliarGrafico = document.querySelector('#ampliar-grafico');
+const tarjetaGrafico = ampliarGrafico.parentElement;
+const detalleGrafico = document.querySelector('#detalle-grafico');
+
+// Reserva el espacio original para mantener la posición al volver a la fase 8.
+const espacioGrafico = document.createElement('div');
+espacioGrafico.className = 'sim-chart';
+ampliarGrafico.addEventListener('click', () => {
+  if (!activa || indice !== 7 || vistaGrafico.open) return;
+  espacioGrafico.style.height = tarjetaGrafico.offsetHeight + 'px';
+  tarjetaGrafico.replaceWith(espacioGrafico);
+  vistaGrafico.append(tarjetaGrafico);
+  detalleGrafico.textContent = document.querySelector('#superficie').value +
+    ' pies² · Precio estimado: ' + document.querySelector('#estimacion').textContent;
+  vistaGrafico.showModal();
+});
+vistaGrafico.addEventListener('close', () => {
+  espacioGrafico.replaceWith(tarjetaGrafico);
+  ampliarGrafico.focus({ preventScroll: true });
+});
+vistaGrafico.addEventListener('click', event => {
+  if (event.target !== vistaGrafico) return;
+  const caja = vistaGrafico.getBoundingClientRect();
+  if (event.clientX < caja.left || event.clientX > caja.right ||
+      event.clientY < caja.top || event.clientY > caja.bottom) vistaGrafico.close();
 });

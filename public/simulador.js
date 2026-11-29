@@ -25,7 +25,8 @@ function dibujar() {
   intervalo.textContent = 'USD ' + moneda.format(inferior) + ' a ' + moneda.format(superior);
   grafico.setAttribute('aria-label', 'Gráfico de viviendas. Para ' + seleccion + ' pies cuadrados: ' +
     resultado.textContent + '. Intervalo de predicción: ' + intervalo.textContent);
-  const { width, height } = grafico.getBoundingClientRect();
+  const width = grafico.clientWidth;
+  const height = grafico.clientHeight;
   if (!width || !height) return;
   const escala = window.devicePixelRatio || 1;
   grafico.width = Math.round(width * escala);

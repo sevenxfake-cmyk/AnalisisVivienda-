@@ -18,3 +18,48 @@
 .exponiendo .ex-visual{display:block;margin:0 0 18px;padding:0;background:transparent;border:0}
 .exponiendo .ex-visual img{width:100%;height:auto;max-width:1020px;margin:0}
 @media print{.exponiendo .ex-visual{display:none}}
+
+:root {
+  --rejilla: #dce6de;
+  --banda: #b4dac8a0;
+  --puntos: #087b7250;
+  --recta: #164e46;
+  --guia: #b26a46;
+  --marca: #a14415;
+}
+#tema {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line);
+}
+#tema[aria-pressed="true"] { border-color: var(--leaf); }
+@media screen {
+  :root[data-tema="oscuro"] {
+    color-scheme: dark;
+    --paper: #101b1a;
+    --white: #182826;
+    --ink: #e7f1eb;
+    --muted: #b2c9c1;
+    --leaf: #8ce2c9;
+    --line: #425d55;
+    --panel: #20352f;
+    --rejilla: #344e47;
+    --banda: #669e8850;
+    --puntos: #83dfcc80;
+    --recta: #bcf3d9;
+    --guia: #d89c75;
+    --marca: #ffad75;
+  }
+  [data-tema="oscuro"] :is(.simulator, thead, .equation, .ex-nota, .file-badge, .nav a:hover, .file-btn:hover) {
+    background: var(--panel);
+    border-color: var(--line);
+  }
+  [data-tema="oscuro"] :is(.file-btn-primary, .ex-tabs button[aria-current]) {
+    background: #226454;
+    color: white;
+  }
+  [data-tema="oscuro"] .legend { color: var(--leaf); }
+  [data-tema="oscuro"] .legend span:nth-child(2) { color: var(--recta); }
+  [data-tema="oscuro"] .legend span:nth-child(3) { color: var(--marca); }
+  [data-tema="oscuro"] figure img { filter: invert(.92) hue-rotate(175deg); }
+}

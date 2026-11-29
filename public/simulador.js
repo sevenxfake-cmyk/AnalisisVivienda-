@@ -32,6 +32,8 @@ function dibujar() {
   grafico.height = Math.round(height * escala);
   ctx.scale(escala, escala);
 
+  const estilo = getComputedStyle(grafico);
+  const color = nombre => estilo.getPropertyValue(nombre).trim();
   const borde = { izquierda: 58, derecha: width - 15, arriba: 26, abajo: height - 41 };
   const px = x => borde.izquierda + (x - 500) / 5000 * (borde.derecha - borde.izquierda);
   const py = y => borde.abajo - (y + 100000) / 900000 * (borde.abajo - borde.arriba);
@@ -45,11 +47,11 @@ function dibujar() {
   }
 
   ctx.font = '11px system-ui';
-  ctx.fillStyle = '#506661';
+  ctx.fillStyle = color('--muted');
   ctx.fillText('Precio (USD)', 10, 15);
   ctx.textAlign = 'right';
   for (let y = -100000; y <= 800000; y += 150000) {
-    linea(borde.izquierda, py(y), borde.derecha, py(y), '#dce6de');
+    linea(borde.izquierda, py(y), borde.derecha, py(y), color('--rejilla'));
     ctx.fillText(moneda.format(y / 1000) + ' mil', borde.izquierda - 6, py(y) + 4);
   }
   ctx.textAlign = 'center';
@@ -65,31 +67,31 @@ function dibujar() {
     for (const x of muestras) ctx.lineTo(px(x), py(estimar(x)[2]));
     for (const x of muestras.reverse()) ctx.lineTo(px(x), py(estimar(x)[1]));
     ctx.closePath();
-    ctx.fillStyle = '#b4dac8a0';
+    ctx.fillStyle = color('--banda');
     ctx.fill();
   }
-  ctx.fillStyle = '#087b7250';
+  ctx.fillStyle = color('--puntos');
   for (const [x, y] of modelo.points) {
     ctx.beginPath();
     ctx.arc(px(x), py(y), 2, 0, Math.PI * 2);
     ctx.fill();
   }
-  linea(px(minimo), py(estimar(minimo)[0]), px(maximo), py(estimar(maximo)[0]), '#164e46', 2);
+  linea(px(minimo), py(estimar(minimo)[0]), px(maximo), py(estimar(maximo)[0]), color('--recta'), 2);
   const marcador = px(seleccion);
   ctx.setLineDash([4, 4]);
-  linea(marcador, borde.arriba, marcador, borde.abajo, '#b26a46');
+  linea(marcador, borde.arriba, marcador, borde.abajo, color('--guia'));
   ctx.setLineDash([]);
   if (banda.checked) {
-    linea(marcador, py(inferior), marcador, py(superior), '#a14415', 2);
+    linea(marcador, py(inferior), marcador, py(superior), color('--marca'), 2);
     for (const extremo of [inferior, superior]) {
-      linea(marcador - 5, py(extremo), marcador + 5, py(extremo), '#a14415', 2);
+      linea(marcador - 5, py(extremo), marcador + 5, py(extremo), color('--marca'), 2);
     }
   }
   ctx.beginPath();
   ctx.arc(marcador, py(precio), 6, 0, Math.PI * 2);
-  ctx.fillStyle = '#a14415';
+  ctx.fillStyle = color('--marca');
   ctx.fill();
-  ctx.strokeStyle = '#fffdf8';
+  ctx.strokeStyle = color('--white');
   ctx.stroke();
 }
 
@@ -106,5 +108,6 @@ deslizador.addEventListener('input', () => {
   dibujar();
 });
 banda.addEventListener('change', dibujar);
+window.addEventListener('cambio-tema', dibujar);
 new ResizeObserver(dibujar).observe(grafico);
 dibujar();

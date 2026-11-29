@@ -82,7 +82,23 @@ ampliarGrafico.addEventListener('click', () => {
   vistaGrafico.append(simulador);
   vistaGrafico.showModal();
 });
+async function cerrarSimulador() {
+  if (!vistaGrafico.open || vistaGrafico.classList.contains('cerrando')) return;
+  vistaGrafico.classList.add('cerrando');
+  const salida = vistaGrafico.getAnimations().find(efecto => efecto.animationName === 'recoger-simulador');
+  if (salida) await Promise.allSettled([salida.finished]);
+  vistaGrafico.close();
+}
+
+function solicitarCierre(event) {
+  event.preventDefault();
+  cerrarSimulador();
+}
+
+vistaGrafico.querySelector('form[method="dialog"]').addEventListener('submit', solicitarCierre);
+vistaGrafico.addEventListener('cancel', solicitarCierre);
 vistaGrafico.addEventListener('close', () => {
+  vistaGrafico.classList.remove('cerrando');
   espacioSimulador.replaceWith(simulador);
   ampliarGrafico.focus({ preventScroll: true });
 });
@@ -90,5 +106,5 @@ vistaGrafico.addEventListener('click', event => {
   if (event.target !== vistaGrafico) return;
   const caja = vistaGrafico.getBoundingClientRect();
   if (event.clientX < caja.left || event.clientX > caja.right ||
-      event.clientY < caja.top || event.clientY > caja.bottom) vistaGrafico.close();
+      event.clientY < caja.top || event.clientY > caja.bottom) cerrarSimulador();
 });

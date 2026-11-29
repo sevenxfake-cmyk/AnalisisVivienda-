@@ -9,6 +9,8 @@ const modelo = window.modeloViviendas;
 const moneda = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 0 });
 const minimo = Number(area.min);
 const maximo = Number(area.max);
+const metros = document.querySelector('#metros');
+const formatoMetros = new Intl.NumberFormat('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let seleccion = area.valueAsNumber;
 
 function estimar(x) {
@@ -21,6 +23,7 @@ function estimar(x) {
 
 function dibujar() {
   const [precio, inferior, superior] = estimar(seleccion);
+  metros.textContent = area.validity.valid ? formatoMetros.format(seleccion * 0.09290304) + ' m²' : '— m²';
   resultado.textContent = 'USD ' + moneda.format(precio);
   intervalo.textContent = 'USD ' + moneda.format(inferior) + ' a ' + moneda.format(superior);
   grafico.setAttribute('aria-label', 'Gráfico de viviendas. Para ' + seleccion + ' pies cuadrados: ' +
@@ -98,7 +101,10 @@ function dibujar() {
 
 document.querySelector('#calculadora').addEventListener('submit', event => event.preventDefault());
 area.addEventListener('input', () => {
-  if (!area.validity.valid) return;
+  if (!area.validity.valid) {
+    metros.textContent = '— m²';
+    return;
+  }
   seleccion = area.valueAsNumber;
   deslizador.value = seleccion;
   dibujar();

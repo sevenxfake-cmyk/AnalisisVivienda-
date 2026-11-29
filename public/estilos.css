@@ -83,7 +83,7 @@
 #ampliar-grafico { display: none; }
 @media screen {
   .exponiendo .simulator .sim-chart { position: relative; }
-  .exponiendo .simulator #ampliar-grafico {
+  .exponiendo .report .simulator #ampliar-grafico {
     display: flex; align-items: start; justify-content: end;
     position: absolute; inset: 0; width: 100%; padding: 8px;
     background: transparent; border: 0; border-radius: inherit; cursor: zoom-in;
@@ -101,8 +101,9 @@
   }
   #vista-grafico header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   #vista-grafico h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 2.6rem); }
-  #detalle-grafico { color: var(--muted); margin: 6px 0 12px; }
-  #vista-grafico canvas { height: clamp(180px, 66dvh, 920px); }
+  #vista-grafico .simulator { margin-top: 12px; padding: clamp(10px, 2vw, 24px); }
+  #vista-grafico .sim-intro h2, #vista-grafico .eyebrow { display: none; }
+  #vista-grafico canvas { height: clamp(180px, 50dvh, 920px); }
   #vista-grafico::backdrop { background: rgb(8 18 36 / 76%); backdrop-filter: blur(4px); }
   @media (prefers-reduced-motion: no-preference) {
     #vista-grafico[open] { animation: ampliar-vista 320ms cubic-bezier(.18,.8,.25,1); }
@@ -114,3 +115,6 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes aparecer-fondo { from { opacity: 0; } to { opacity: 1; } }
+
+.area-unidades { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+#metros { color: var(--recta); font: 600 1rem/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums; }

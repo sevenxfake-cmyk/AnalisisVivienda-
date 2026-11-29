@@ -72,23 +72,18 @@ document.addEventListener('keydown', event => {
 
 const vistaGrafico = document.querySelector('#vista-grafico');
 const ampliarGrafico = document.querySelector('#ampliar-grafico');
-const tarjetaGrafico = ampliarGrafico.parentElement;
-const detalleGrafico = document.querySelector('#detalle-grafico');
 
-// Reserva el espacio original para mantener la posición al volver a la fase 8.
-const espacioGrafico = document.createElement('div');
-espacioGrafico.className = 'sim-chart';
+// Mover el simulador conserva sus controles, eventos y valores al ampliar y volver.
+const espacioSimulador = document.createElement('div');
 ampliarGrafico.addEventListener('click', () => {
   if (!activa || indice !== 7 || vistaGrafico.open) return;
-  espacioGrafico.style.height = tarjetaGrafico.offsetHeight + 'px';
-  tarjetaGrafico.replaceWith(espacioGrafico);
-  vistaGrafico.append(tarjetaGrafico);
-  detalleGrafico.textContent = document.querySelector('#superficie').value +
-    ' pies² · Precio estimado: ' + document.querySelector('#estimacion').textContent;
+  espacioSimulador.style.height = simulador.offsetHeight + 'px';
+  simulador.replaceWith(espacioSimulador);
+  vistaGrafico.append(simulador);
   vistaGrafico.showModal();
 });
 vistaGrafico.addEventListener('close', () => {
-  espacioGrafico.replaceWith(tarjetaGrafico);
+  espacioSimulador.replaceWith(simulador);
   ampliarGrafico.focus({ preventScroll: true });
 });
 vistaGrafico.addEventListener('click', event => {

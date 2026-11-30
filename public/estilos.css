@@ -143,3 +143,11 @@
 .fila-error { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr auto; gap: .7rem; align-items: center; margin-block: .4rem; font-size: .9rem; }
 .pista { background: var(--paper); border-radius: 5px; }
 .pista i { display: block; height: .65rem; border-radius: inherit; background: var(--leaf); }
+
+.resultado-paso { margin-top: .8rem; padding: .85rem 1rem; border-inline-start: 3px solid var(--leaf); background: var(--paper); }
+.resultado-paso h5 { margin: 0 0 .5rem; font-size: 1rem; }
+.resultado-paso pre { padding: 0; overflow: auto; }
+.resultado-paso li { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .resultado-paso:not([hidden]) { animation: aparecer-fondo .2s ease-out; }
+}

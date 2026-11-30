@@ -53,7 +53,7 @@ for (const guia of document.querySelectorAll('.guia-r')) {
       resultado.append(guia.querySelector('figure').cloneNode(true));
     }
     const comentario = document.createElement('p');
-    agregarTexto(comentario, 'strong', 'Para explicar en clase: ');
+    agregarTexto(comentario, 'strong', 'Interpretación: ');
     comentario.append(notasParaExponer[guia.id][indice]);
     resultado.append(comentario);
     const boton = document.createElement('button');

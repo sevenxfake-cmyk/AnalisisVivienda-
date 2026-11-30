@@ -131,3 +131,15 @@
   from { opacity: 1; transform: translateY(0) scale(1); }
   to { opacity: 0; transform: translateY(18px) scale(.9); }
 }
+
+#guias-r { margin-top: 2rem; scroll-margin-top: 1rem; }
+.guia-r { padding: 1rem; margin: .8rem 0; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.guia-r > summary, .paso > summary { cursor: pointer; font-weight: 650; color: var(--leaf); }
+.guia-r > summary { font-size: 1.1rem; }
+.guia-r[open] > summary, .paso[open] > summary { margin-bottom: .75rem; }
+.guia-r .metrics { margin: 1rem 0; }
+.paso { padding: .75rem 0; border-top: 1px solid var(--line); }
+.paso pre { max-height: 25rem; padding: .9rem; background: var(--paper); }
+.fila-error { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr auto; gap: .7rem; align-items: center; margin-block: .4rem; font-size: .9rem; }
+.pista { background: var(--paper); border-radius: 5px; }
+.pista i { display: block; height: .65rem; border-radius: inherit; background: var(--leaf); }

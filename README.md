@@ -10,9 +10,11 @@ Abre `analisis.R` en RStudio, con el CSV en la misma carpeta. Si usas el ajuste 
 
 ## Entregables
 
-- `Informe_Grupo_A.pdf`
-- `analisis.R`
-- `A_viviendas.csv`
+- [Informe PDF](Informe_Grupo_A.pdf)
+- [Script de R](analisis.R)
+- [Datos CSV](A_viviendas.csv)
+
+**Descarga complementaria:** [Comparación de errores de las siete predictoras (CSV)](https://grupo-a-viviendas.vercel.app/comparacion_predictoras.csv).
 
 ## Sitio
 
